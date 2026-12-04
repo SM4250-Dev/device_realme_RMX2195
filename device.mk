@@ -66,6 +66,9 @@ PRODUCT_PACKAGES += \
 # Apex
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
+# Flatten APEXs for performance
+OVERRIDE_TARGET_FLATTEN_APEX := true
+
 # API level
 BOARD_API_LEVEL := 30
 BOARD_SHIPPING_API_LEVEL := $(BOARD_API_LEVEL)
@@ -127,6 +130,20 @@ PRODUCT_PACKAGES += \
 
 # Dalvik VM
 $(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
+
+# Boot image profile
+PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
+PRODUCT_DEX_PREOPT_BOOT_IMAGE_PROFILE_LOCATION := frameworks/base/config/boot-image-profile.txt
+
+# Dex
+ifneq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true
+PRODUCT_ART_TARGET_INCLUDE_DEBUG_BUILD := false
+ART_BUILD_TARGET_NDEBUG := true
+ART_BUILD_TARGET_DEBUG := false
+ART_BUILD_HOST_NDEBUG := true
+ART_BUILD_HOST_DEBUG := false
+endif
 
 # Display
 PRODUCT_PACKAGES += \
@@ -296,6 +313,9 @@ PRODUCT_PACKAGES += \
 
 # Product Characteristics
 PRODUCT_CHARACTERISTICS := nosdcard
+
+# Perf
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
 
 # Proprietary
 $(call inherit-product, vendor/realme/RMX2195/RMX2195-vendor.mk)

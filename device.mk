@@ -126,7 +126,7 @@ PRODUCT_PACKAGES += \
     android.hardware.ir@1.0-service
 
 # Dalvik VM
-$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-4096-dalvik-heap.mk)
 
 # Display
 PRODUCT_PACKAGES += \

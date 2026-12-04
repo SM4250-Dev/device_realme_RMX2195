@@ -26,6 +26,5 @@ PRODUCT_GMS_CLIENTID_BASE := android-realme
 TARGET_BOOT_ANIMATION_RES := 1080
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="bengal-user 11 RKQ1.211001.001 C.16 release-keys"
-
-BUILD_FINGERPRINT := realme/bengal_global/bengal:11/RKQ1.211001.001/C.16:user/release-keys
+    PRIVATE_BUILD_DESC="bengal-user 11 RKQ1.211001.001 C.16 release-keys" \
+    BUILD_FINGERPRINT="realme/bengal_global/bengal:11/RKQ1.211001.001/C.16:user/release-keys"

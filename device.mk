@@ -4,7 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# (sm4250-common inheritance removed; SoC-level config must be provided inline)
+LOCAL_PATH := device/realme/RMX2195
+
+# Inherit from the common OEM chipset makefile.
+$(call inherit-product, device/realme/bengal-common/common.mk)
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/realme/RMX2195/RMX2195-vendor.mk)

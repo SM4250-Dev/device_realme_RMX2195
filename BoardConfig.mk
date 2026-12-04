@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Include the common OEM chipset BoardConfig.
+include device/realme/bengal-common/BoardConfigCommon.mk
+
 DEVICE_PATH := device/realme/RMX2195
 
 # Display
@@ -23,8 +26,6 @@ TARGET_OTA_ASSERT_DEVICE := RMX2195,RMX2101,RECE4244
 
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
-
-# (sm4250-common inheritance removed; SoC-level config must be provided inline)
 
 # Inherit from the proprietary version
 include vendor/realme/RMX2195/BoardConfigVendor.mk

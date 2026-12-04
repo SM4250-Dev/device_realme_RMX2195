@@ -4,8 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Inherit from sm4250-common
-$(call inherit-product, device/realme/sm4250-common/bengal.mk)
+# (sm4250-common inheritance removed; SoC-level config must be provided inline)
 
 # Inherit from vendor blobs
 $(call inherit-product, vendor/realme/RMX2195/RMX2195-vendor.mk)

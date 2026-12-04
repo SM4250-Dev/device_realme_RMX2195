@@ -24,8 +24,7 @@ TARGET_OTA_ASSERT_DEVICE := RMX2195,RMX2101,RECE4244
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
-# Inherit from sm4250-common
-include device/realme/sm4250-common/BoardConfigCommon.mk
+# (sm4250-common inheritance removed; SoC-level config must be provided inline)
 
 # Inherit from the proprietary version
 include vendor/realme/RMX2195/BoardConfigVendor.mk
